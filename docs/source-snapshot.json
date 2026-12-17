@@ -1,0 +1,356 @@
+{
+  "source_pdf": "site/assets/DexLoop.pdf",
+  "report_date": "2026-12-17",
+  "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+  "source_files": {
+    "DexLoop.pdf": "1783f2be219b8a65934b7df4d4c83a7eaa063b79e6a135de5b6fa94db1b3c02c"
+  },
+  "tasks": [
+    {
+      "slug": "stack-bowls",
+      "name": "Stack Bowls",
+      "success_percent": 100,
+      "mean_score": 100,
+      "post_training_hours": 4.3,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "drawer",
+      "name": "Place Objects into Desk Drawer",
+      "success_percent": 100,
+      "mean_score": 100,
+      "post_training_hours": 6.5,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "shoes",
+      "name": "Put the Shoes Back",
+      "success_percent": 100,
+      "mean_score": 100,
+      "post_training_hours": 7.3,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "tray",
+      "name": "Hold the Tray with Both Hands",
+      "success_percent": 100,
+      "mean_score": 100,
+      "post_training_hours": 3.4,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "knot",
+      "name": "Tie a Knot",
+      "success_percent": 100,
+      "mean_score": 100,
+      "post_training_hours": 5.2,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "clothes",
+      "name": "Fold the Clothes",
+      "success_percent": 90,
+      "mean_score": 92,
+      "post_training_hours": 10.3,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "shoelaces",
+      "name": "Untie the Shoelaces",
+      "success_percent": 90,
+      "mean_score": 95,
+      "post_training_hours": 9.9,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "makeup",
+      "name": "Tidy Up the Makeup Table",
+      "success_percent": 90,
+      "mean_score": 98,
+      "post_training_hours": 5.6,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "pens",
+      "name": "Put in Pen Container",
+      "success_percent": 90,
+      "mean_score": 98,
+      "post_training_hours": 4.7,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "trash",
+      "name": "Sweep the Trash",
+      "success_percent": 90,
+      "mean_score": 95,
+      "post_training_hours": 1.5,
+      "suite": "Table30 V2"
+    },
+    {
+      "slug": "glasses",
+      "name": "Store Glasses",
+      "success_percent": 95,
+      "mean_score": 96,
+      "post_training_hours": 15.9,
+      "suite": "Additional Manipulation Tasks"
+    },
+    {
+      "slug": "cardboard-box",
+      "name": "Pack Cardboard Box",
+      "success_percent": 95,
+      "mean_score": 98,
+      "post_training_hours": 23.7,
+      "suite": "Additional Manipulation Tasks"
+    },
+    {
+      "slug": "sandwich",
+      "name": "Make Sandwich",
+      "success_percent": 90,
+      "mean_score": 96,
+      "post_training_hours": 9.9,
+      "suite": "Additional Manipulation Tasks"
+    },
+    {
+      "slug": "backpack",
+      "name": "Pack Backpack & Zip",
+      "success_percent": 90,
+      "mean_score": 90,
+      "post_training_hours": 12.1,
+      "suite": "Additional Manipulation Tasks"
+    },
+    {
+      "slug": "toolbox",
+      "name": "Organize Toolbox",
+      "success_percent": 90,
+      "mean_score": 95,
+      "post_training_hours": 15.1,
+      "suite": "Additional Manipulation Tasks"
+    },
+    {
+      "slug": "bag-objects",
+      "name": "Bag Tabletop Objects",
+      "success_percent": 80,
+      "mean_score": 90,
+      "post_training_hours": 17.2,
+      "suite": "Additional Manipulation Tasks"
+    }
+  ],
+  "workflow_comparison": {
+    "online_budget_hours": 4.0,
+    "iterative_turnaround_hours": [
+      15.5,
+      33.0
+    ],
+    "turnaround_speedup": [
+      3.9,
+      8.3
+    ],
+    "operator_time_speedup": 2.0,
+    "tasks": [
+      {
+        "name": "Put in Pen Container",
+        "offline_sft_sr": 20,
+        "offline_sft_hours": 16.5,
+        "hg_dagger_sr": 55,
+        "hg_dagger_hours": 33.0,
+        "full_d_ark_sr": 80,
+        "full_d_ark_hours": 4.0
+      },
+      {
+        "name": "Hold the Tray with Both Hands",
+        "offline_sft_sr": 65,
+        "offline_sft_hours": 11.0,
+        "hg_dagger_sr": 80,
+        "hg_dagger_hours": 22.5,
+        "full_d_ark_sr": 100,
+        "full_d_ark_hours": 4.0
+      },
+      {
+        "name": "Untie the Shoelaces",
+        "offline_sft_sr": 15,
+        "offline_sft_hours": 6.5,
+        "hg_dagger_sr": 30,
+        "hg_dagger_hours": 15.5,
+        "full_d_ark_sr": 40,
+        "full_d_ark_hours": 4.0
+      }
+    ],
+    "methods": [
+      {
+        "name": "Offline SFT",
+        "collection_hours": 4.0
+      },
+      {
+        "name": "Iterative SFT + HG-DAgger",
+        "collection_hours": 8.0
+      },
+      {
+        "name": "Full DexLoop",
+        "collection_hours": 4.0
+      }
+    ]
+  },
+  "generalization_and_continual": {
+    "multi_robot_bagging_pi05": {
+      "objects": 100,
+      "categories": 10,
+      "trajectories": 467,
+      "valid_samples": 484291,
+      "training_robots_sr": 90.0,
+      "held_out_robot_sr": 80.0
+    },
+    "four_task_dm05_transfer": {
+      "in_place_mean_sr": 87.5,
+      "held_out_zero_shot_mean_sr": 81.25,
+      "tasks": [
+        {
+          "name": "Fold Towel",
+          "in_place": 80,
+          "cross_robot": 70,
+          "delta_pp": -10
+        },
+        {
+          "name": "Stack Bowls",
+          "in_place": 80,
+          "cross_robot": 75,
+          "delta_pp": -5
+        },
+        {
+          "name": "Put in Pen Container",
+          "in_place": 90,
+          "cross_robot": 90,
+          "delta_pp": 0
+        },
+        {
+          "name": "Bag Tabletop Objects",
+          "in_place": 100,
+          "cross_robot": 90,
+          "delta_pp": -10
+        }
+      ]
+    },
+    "four_to_eight_expansion": {
+      "original_before_mean": 87.5,
+      "original_after_mean": 85.0,
+      "added_four_mean": 77.5,
+      "original_tasks": [
+        {
+          "name": "Fold Towel",
+          "before": 80,
+          "after": 70,
+          "delta_pp": -10
+        },
+        {
+          "name": "Stack Bowls",
+          "before": 80,
+          "after": 70,
+          "delta_pp": -10
+        },
+        {
+          "name": "Put in Pen Container",
+          "before": 90,
+          "after": 100,
+          "delta_pp": 10
+        },
+        {
+          "name": "Bag Tabletop Objects",
+          "before": 100,
+          "after": 100,
+          "delta_pp": 0
+        }
+      ],
+      "added_tasks": [
+        {
+          "name": "Place a Spoon in the Drawer and Close It",
+          "after": 90
+        },
+        {
+          "name": "Tie a Knot",
+          "after": 90
+        },
+        {
+          "name": "Pack Backpack & Zip",
+          "after": 70
+        },
+        {
+          "name": "Pack Eggs and Close the Carton",
+          "after": 60
+        }
+      ]
+    }
+  },
+  "scalability": {
+    "physical_robots_1_to_16": {
+      "task": "Retrieve and Open a Book",
+      "r16_final_sr": 90,
+      "r16_final_score": 92,
+      "r8_final_sr": 80,
+      "r8_final_score": 87
+    },
+    "h200_16gpu_mbs32": [
+      {
+        "layout": "5 / 11",
+        "global_batch": 352,
+        "step_s": 3.562,
+        "throughput": 97.06,
+        "infer_s": 0.113,
+        "client_e2e_s": 0.229
+      },
+      {
+        "layout": "4 / 12",
+        "global_batch": 384,
+        "step_s": 3.563,
+        "throughput": 105.98,
+        "infer_s": 0.113,
+        "client_e2e_s": 0.29
+      },
+      {
+        "layout": "2 / 14",
+        "global_batch": 448,
+        "step_s": 3.583,
+        "throughput": 122.82,
+        "infer_s": 0.113,
+        "client_e2e_s": 0.905
+      },
+      {
+        "layout": "1 / 15",
+        "global_batch": 480,
+        "step_s": 3.578,
+        "throughput": 131.95,
+        "infer_s": 0.113,
+        "client_e2e_s": 1.807
+      }
+    ]
+  },
+  "claims_are_reported_not_independently_replicated": true,
+  "limitations": [
+    "sensitivity to operator teleoperation proficiency and intervention timing",
+    "cross-embodiment physical transfer untested beyond Dexmal Mirror",
+    "unseen-object manipulation gaps and continual retention beyond 4 -> 8 task expansion",
+    "fleet-wide update validation and safety governance"
+  ],
+  "authors": {
+    "core_contributors": [
+      "Long Yang",
+      "Xiaohang Shi",
+      "Xianchi Deng",
+      "Chao Wang",
+      "Siyu Zhang",
+      "Biao Wang"
+    ],
+    "contributors": [
+      "Zhiyu Duan",
+      "Ze Yu",
+      "Botao Liu",
+      "Kangjun Guo",
+      "Jie Zhao",
+      "Kai Liu"
+    ],
+    "project_lead": "Bin Xie",
+    "principal_investigator": "Tiancai Wang"
+  },
+  "report_media": {
+    "continual_task_scenes.png": "023a5015942ddf84dbd954760205a713e4706b42a4391da7e0b339176b4d78ef",
+    "figure5_trend.png": "3afbb9dcb3098cab5d99cc9d53f5e6786ae509d86403ba7932aacb9256779ce5"
+  }
+}

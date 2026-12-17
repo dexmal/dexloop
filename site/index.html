@@ -1,0 +1,2625 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training."
+      name="description"
+    />
+    <meta content="#f7faf8" name="theme-color" />
+    <meta content="DexLoop Team, Dexmal" name="author" />
+    <meta content="website" property="og:type" />
+    <meta content="DexLoop" property="og:title" />
+    <meta
+      content="A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training."
+      property="og:description"
+    />
+    <meta content="./assets/share.png" property="og:image" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="./assets/share.png" name="twitter:image" />
+    <title>DexLoop</title>
+    <link href="./assets/favicon.svg?v=5" rel="icon" type="image/svg+xml" />
+    <link
+      href="./assets/media/hero/wall.webp"
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+    />
+    <link href="./assets/style.css" rel="stylesheet" />
+    <link href="./assets/editorial.css" rel="stylesheet" />
+    <link href="./assets/evidence.css" rel="stylesheet" />
+    <link href="./assets/task-results.css" rel="stylesheet" />
+    <link href="./assets/figure-player.css" rel="stylesheet" />
+    <noscript
+      ><style>
+        img[data-figure-image][data-src],
+        video[data-poster] {
+          display: none !important;
+        }
+        @media (max-width: 900px) {
+          .site-header {
+            position: relative;
+          }
+          .header-inner {
+            height: auto;
+            min-height: 58px;
+            flex-wrap: wrap;
+          }
+          .header-nav {
+            display: flex;
+            position: static;
+            order: 3;
+            width: 100%;
+            padding: 4px 0 12px;
+            box-shadow: none;
+            border: 0;
+          }
+          .menu-toggle {
+            display: none;
+          }
+        }
+      </style></noscript
+    >
+    <script defer="" src="./assets/site.js"></script>
+    <script defer="" src="./assets/evidence.js"></script>
+    <script defer="" src="./assets/figure-motion.js"></script>
+    <script defer="" src="./assets/figure-player.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" data-i18n="skip" href="#main">Skip to content</a>
+    <div aria-hidden="true" class="reading-progress">
+      <div id="reading-progress-bar"></div>
+    </div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a
+          aria-label="DexLoop home"
+          class="brand"
+          data-i18n-aria="brand.aria"
+          href="#main"
+          ><img
+            alt=""
+            aria-hidden="true"
+            class="brand-logo"
+            height="64"
+            src="./assets/dexloop-logo.svg?v=5"
+            width="64"
+          /><span class="brand-name">DexLoop</span></a
+        >
+        <nav aria-label="Main navigation" class="header-nav" id="header-nav">
+          <details class="nav-group">
+            <summary class="nav-trigger">
+              <svg
+                aria-hidden="true"
+                class="nav-icon"
+                viewBox="0 0 32 32"
+                fill="none"
+              >
+                <path
+                  d="M3 27h14M6 26v-5h8v5M9 20 14 8l3 1-2 11M15 8l8 6-2 3-7-6"
+                  stroke="#174C49"
+                  stroke-width="2.1"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M22 16h6v3h-6zM23 19v5l2 2 1-2v-5"
+                  fill="#28A98F"
+                  stroke="#174C49"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="10"
+                  cy="20"
+                  r="2"
+                  fill="#BDE9DA"
+                  stroke="#174C49"
+                  stroke-width="1.3"
+                />
+                <circle cx="16" cy="9" r="1.6" fill="#BDE9DA" />
+                <path
+                  d="M26 9v4m-2-2h4"
+                  stroke="#28A98F"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span data-i18n="nav.experiments">Experiments</span>
+              <span aria-hidden="true" class="nav-chevron"></span>
+            </summary>
+            <div class="nav-dropdown">
+              <a href="#results"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M5 33h28M8 32v-7h10v7M12 24l5-13 4 2-3 12M20 13l8 6-2 3-8-6"
+                    stroke="#174C49"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M27 21h6v3h-6zM28 24v5l2 2 2-2v-5"
+                    fill="#66CDB2"
+                    stroke="#174C49"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <circle
+                    cx="13"
+                    cy="24"
+                    r="2"
+                    fill="#D5F2E7"
+                    stroke="#174C49"
+                    stroke-width="1.3"
+                  />
+                  <circle cx="19" cy="13" r="1.6" fill="#D5F2E7" />
+                  <path
+                    d="M29 8v5m-2.5-2.5h5"
+                    stroke="#2AAE95"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  /></svg
+                ><span data-i18n="nav.results"
+                  >Single-Robot Single-Task</span
+                ></a
+              >
+              <a href="#scaling"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M4 32h32M6 26h7v5H6zM16 23h8v8h-8zM27 20h8v11h-8z"
+                    fill="#D5F2E7"
+                    stroke="#174C49"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="m9 26 3-9 2 1-1 8m6-3 3-12 2 1-1 11m7-3 3-13 2 1-1 12"
+                    stroke="#174C49"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="12" cy="18" r="1.5" fill="#66CDB2" />
+                  <circle cx="22" cy="12" r="1.5" fill="#66CDB2" />
+                  <circle cx="33" cy="8" r="1.5" fill="#66CDB2" />
+                  <path
+                    d="M5 10h5m-2.5-2.5v5"
+                    stroke="#2AAE95"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  /></svg
+                ><span data-i18n="nav.scaling">Multi-Robot Single-Task</span></a
+              >
+              <a href="#generalization"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M3 30h13m8 0h13M5 24h9v5H5zm21 0h9v5h-9z"
+                    fill="#D5F2E7"
+                    stroke="#174C49"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="m8 24 3-9 2 1-1 8m17 0 3-9 2 1-1 8"
+                    stroke="#174C49"
+                    stroke-width="1.9"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="11" cy="16" r="1.4" fill="#66CDB2" />
+                  <circle cx="32" cy="16" r="1.4" fill="#66CDB2" />
+                  <path
+                    d="M13 10c6-4 13-3 16 1m-3-4 3 4-5 1M28 33c-6 4-13 3-16-1m3 4-3-4 5-1"
+                    stroke="#28A98F"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span data-i18n="nav.generalization"
+                  >Cross-Robot Transfer</span
+                ></a
+              >
+              <a href="#continual"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M5 11h9v9H5zM17 11h9v9h-9zM5 23h9v9H5zM17 23h9v9h-9z"
+                    fill="#D5F2E7"
+                    stroke="#174C49"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M29 23h8v9h-8zM29 11h8v9h-8z"
+                    fill="#67CDB1"
+                    stroke="#174C49"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 6h15m-3-3 3 3-3 3M10 27h2m9 0h2m9 0h2"
+                    stroke="#258F81"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span data-i18n="nav.continual">Continual Learning</span></a
+              >
+              <a href="#system"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M7 31a15 15 0 0 1 26 0"
+                    stroke="#174C49"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M11 31a11 11 0 0 1 18 0"
+                    stroke="#A8E1D0"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="m20 29 8-12"
+                    stroke="#174C49"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="20"
+                    cy="29"
+                    r="2.8"
+                    fill="#31B398"
+                    stroke="#174C49"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M7 34h26M10 22l-2-2m12-5v-3m11 8-2 2"
+                    stroke="#174C49"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  /></svg
+                ><span data-i18n="nav.system">System Benchmarks</span></a
+              >
+              <a href="#workflow"
+                ><svg
+                  aria-hidden="true"
+                  class="nav-mini"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                >
+                  <path
+                    d="M4 17h8v7H4zM27 6h9v7h-9zM27 17h9v7h-9zM27 28h9v7h-9z"
+                    fill="#D5F2E7"
+                    stroke="#174C49"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12 20h6V9h9m-9 11h9m-9 0v11h9"
+                    stroke="#28A98F"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="m31 9 1.5 1.5L35 8m-4 12h3m-3 11h3"
+                    stroke="#174C49"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                ><span data-i18n="nav.workflow">Workflow Ablation</span></a
+              >
+            </div>
+          </details>
+          <a class="nav-explore" data-nav-direct href="#explore">
+            <svg
+              aria-hidden="true"
+              class="nav-icon"
+              viewBox="0 0 32 32"
+              fill="none"
+            >
+              <path
+                d="m16 4 11 6v12l-11 6L5 22V10L16 4Z"
+                fill="#D5F2E7"
+                stroke="#174C49"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m16 16 11-6v12l-11 6V16Z"
+                fill="#82D7BF"
+                stroke="#174C49"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m16 4 0 12-11-6m11 6v12"
+                stroke="#174C49"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m20 19 3 3-3 3"
+                stroke="#174C49"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span data-i18n="nav.explore">Explore</span>
+          </a>
+        </nav>
+        <div class="header-right">
+          <div
+            aria-label="Language"
+            class="language-switch"
+            hidden
+            role="group"
+          >
+            <button aria-pressed="true" data-lang="en" type="button">EN</button
+            ><button aria-pressed="false" data-lang="zh" type="button">
+              中文
+            </button>
+          </div>
+          <button
+            aria-controls="header-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            class="menu-toggle"
+            data-i18n-aria="menu.aria"
+            type="button"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <div class="opening-sections">
+        <section class="hero page-shell">
+          <div aria-hidden="true" class="hero-wall">
+            <video
+              id="hero-wall-video"
+              loop=""
+              muted=""
+              playsinline=""
+              poster="./assets/media/hero/wall.webp"
+              preload="none"
+            >
+              <source
+                data-src="./assets/media/hero/wall.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+          <div class="hero-copy">
+            <h1
+              aria-label="DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training"
+              class="hero-title"
+            >
+              <span class="hero-title-mark">DexLoop</span>
+              <span class="hero-title-full">
+                <span class="hero-title-line"
+                  >A Scalable, Generalizable, Asynchronous Learning System for
+                  Real-World Robot Post-Training</span
+                >
+              </span>
+            </h1>
+            <div class="hero-actions">
+              <a
+                class="button secondary"
+                data-i18n="hero.report"
+                href="https://arxiv.org/pdf/2612.29272"
+                >Technical Report (PDF)</a
+              >
+            </div>
+          </div>
+          <div class="hero-proof">
+            <div class="proof">
+              <label data-i18n="hero.success">Real-world success</label
+              ><strong><em>93.1%</em></strong
+              ><small data-i18n="hero.successNote"
+                >16 real-world tasks · 20 trials each</small
+              >
+            </div>
+            <div class="proof">
+              <label data-i18n="hero.time">Multi-robot scaling</label
+              ><strong>50% <em>→ 90%</em></strong
+              ><small data-i18n="hero.timeNote"
+                >1 → 16 robots · book retrieval</small
+              >
+            </div>
+          </div>
+          <button
+            aria-label="Pause background video"
+            class="hero-motion-toggle"
+            data-i18n="hero.pause"
+            data-i18n-aria="hero.pause"
+            id="hero-motion-toggle"
+            type="button"
+          >
+            Pause motion
+          </button>
+          <noscript
+            ><style>
+              .hero-motion-toggle {
+                display: none;
+              }
+            </style></noscript
+          >
+        </section>
+        <section
+          aria-labelledby="fig-title-1"
+          class="ev-learning figure-slide-section"
+          id="research"
+        >
+          <div class="ev-wrap" data-figure-slide="1">
+            <div class="figure-slide-copy">
+              <h2
+                class="figure-slide-title"
+                id="fig-title-1"
+                data-fig-en="Overview"
+                data-fig-zh="概览"
+              >
+                Overview
+              </h2>
+              <p
+                class="figure-slide-lead"
+                data-fig-en="DexLoop lets robots learn from human corrections while they keep working. The report evaluates 16 real-world tasks."
+                data-fig-zh="DexLoop 让机器人在持续执行任务时，从人工纠正中学习。报告评估了 16 项真机任务。"
+              >
+                DexLoop lets robots learn from human corrections while they keep
+                working. The report evaluates 16 real-world tasks.
+              </p>
+              <div class="figure-slide-points">
+                <p>
+                  <strong data-fig-en="Workflow" data-fig-zh="工作流程"
+                    >Workflow</strong
+                  ><span
+                    data-fig-en="Mean time per task: 23.7 h → 4 h in the three-task comparison."
+                    data-fig-zh="三项任务对照中，平均每项耗时从 23.7 小时降至 4 小时。"
+                    >Mean time per task: 23.7 h → 4 h in the three-task
+                    comparison.</span
+                  >
+                </p>
+                <p>
+                  <strong data-fig-en="Transfer" data-fig-zh="跨机迁移"
+                    >Transfer</strong
+                  ><span
+                    data-fig-en="81.25% mean success on a held-out robot across four tasks."
+                    data-fig-zh="四项任务中，留出机器人平均成功率为 81.25%。"
+                    >81.25% mean success on a held-out robot across four
+                    tasks.</span
+                  >
+                </p>
+                <p>
+                  <strong
+                    data-fig-en="Continual learning"
+                    data-fig-zh="持续学习"
+                    >Continual learning</strong
+                  ><span
+                    data-fig-en="85% mean completion on the original four tasks after expanding to eight."
+                    data-fig-zh="扩展至八项任务后，原有四项任务的平均完成率为 85%。"
+                    >85% mean completion on the original four tasks after
+                    expanding to eight.</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="figure-slide-media">
+              <div class="figure-player-display">
+                <div class="figure-player-viewport" data-figure-viewport>
+                  <div class="figure-player-stage" data-figure-stage>
+                    <img
+                      data-figure-image
+                      data-src="./assets/media/report/figure-1.webp"
+                      alt="DexLoop research overview, Figure 1 from the paper"
+                      width="5200"
+                      height="3224"
+                    />
+                    <noscript
+                      ><img
+                        src="./assets/media/report/figure-1.webp"
+                        alt="DexLoop research overview, Figure 1 from the paper"
+                        width="5200"
+                        height="3224"
+                    /></noscript>
+                  </div>
+                </div>
+              </div>
+              <a
+                class="figure-slide-full"
+                href="./assets/media/report/figure-1.webp"
+                aria-label="Full figure: view Overview at full resolution"
+                data-fig-en-aria="Full figure: view Overview at full resolution"
+                data-fig-zh-aria="查看原图：查看概览原尺寸图片"
+                ><span data-fig-en="Full figure" data-fig-zh="查看原图"
+                  >Full figure</span
+                ><svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M11.5 3.5h5v5M16.5 3.5l-8 8M16.5 11.5v5h-13v-13h5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+        <section
+          aria-labelledby="fig-title-2"
+          class="ev-learning figure-slide-section"
+          id="architecture"
+        >
+          <div class="ev-wrap" data-figure-slide="2">
+            <div class="figure-slide-copy">
+              <h2
+                class="figure-slide-title"
+                id="fig-title-2"
+                data-fig-en="Architecture"
+                data-fig-zh="架构"
+              >
+                Architecture
+              </h2>
+              <p
+                class="figure-slide-lead"
+                data-fig-en="Robots keep acting while the policy trains in the background. Control and learning run on separate paths."
+                data-fig-zh="机器人持续执行任务，策略在后台训练。控制与学习沿独立路径运行。"
+              >
+                Robots keep acting while the policy trains in the background.
+                Control and learning run on separate paths.
+              </p>
+              <div class="figure-slide-points">
+                <p>
+                  <strong data-fig-en="Control" data-fig-zh="控制路径"
+                    >Control</strong
+                  ><span
+                    data-fig-en="Gateways send observations to the rollout engine and return action chunks."
+                    data-fig-zh="网关向执行引擎发送观测，再接收动作片段。"
+                    >Gateways send observations to the rollout engine and return
+                    action chunks.</span
+                  >
+                </p>
+                <p>
+                  <strong data-fig-en="Replay" data-fig-zh="经验回放"
+                    >Replay</strong
+                  ><span
+                    data-fig-en="The learner samples stored robot trajectories for training."
+                    data-fig-zh="学习器从存储的机器人轨迹中抽取训练样本。"
+                    >The learner samples stored robot trajectories for
+                    training.</span
+                  >
+                </p>
+                <p>
+                  <strong data-fig-en="Fault isolation" data-fig-zh="故障隔离"
+                    >Fault isolation</strong
+                  ><span
+                    data-fig-en="An offline robot can reconnect while other robots and training continue."
+                    data-fig-zh="单台机器人离线后可重新连接，其他机器人与训练继续运行。"
+                    >An offline robot can reconnect while other robots and
+                    training continue.</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="figure-slide-media">
+              <div class="figure-player-display">
+                <div class="figure-player-viewport" data-figure-viewport>
+                  <div class="figure-player-stage" data-figure-stage>
+                    <img
+                      data-figure-image
+                      data-src="./assets/media/report/figure-2.webp"
+                      alt="DexLoop robot and cloud system architecture, Figure 2 from the paper"
+                      width="4880"
+                      height="2739"
+                      loading="lazy"
+                    />
+                    <noscript
+                      ><img
+                        src="./assets/media/report/figure-2.webp"
+                        alt="DexLoop robot and cloud system architecture, Figure 2 from the paper"
+                        width="4880"
+                        height="2739"
+                        loading="lazy"
+                    /></noscript>
+                  </div>
+                </div>
+              </div>
+              <a
+                class="figure-slide-full"
+                href="./assets/media/report/figure-2.webp"
+                aria-label="Full figure: view Architecture at full resolution"
+                data-fig-en-aria="Full figure: view Architecture at full resolution"
+                data-fig-zh-aria="查看原图：查看架构原尺寸图片"
+                ><span data-fig-en="Full figure" data-fig-zh="查看原图"
+                  >Full figure</span
+                ><svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M11.5 3.5h5v5M16.5 3.5l-8 8M16.5 11.5v5h-13v-13h5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+        <section
+          aria-labelledby="fig-title-3"
+          class="ev-learning figure-slide-section"
+          id="learning"
+        >
+          <div class="ev-wrap figure-player" data-figure-slide="3">
+            <h2
+              class="figure-slide-title"
+              id="fig-title-3"
+              data-fig-en="The Loop"
+              data-fig-zh="闭环"
+            >
+              The Loop
+            </h2>
+            <div class="figure-player-display">
+              <noscript
+                ><p class="figure-player-noscript">
+                  <a href="./assets/media/report/figure-3.webp">Figure 3</a>
+                </p></noscript
+              >
+              <div class="figure-player-viewport" data-figure-viewport>
+                <div class="figure-player-stage" data-figure-stage>
+                  <img
+                    data-figure-image
+                    data-src="./assets/media/report/figure-3.webp"
+                    alt="DexLoop control and learning loop, Figure 3 from the paper"
+                    width="4401"
+                    height="2283"
+                    loading="lazy"
+                  />
+                  <noscript
+                    ><img
+                      src="./assets/media/report/figure-3.webp"
+                      alt="DexLoop control and learning loop, Figure 3 from the paper"
+                      width="4401"
+                      height="2283"
+                      loading="lazy"
+                  /></noscript>
+                  <div
+                    class="figure-player-status"
+                    data-figure-status
+                    role="status"
+                    hidden
+                  >
+                    <span data-figure-status-text></span>
+                    <button
+                      type="button"
+                      data-figure-retry
+                      hidden
+                      data-fig-en="Retry"
+                      data-fig-zh="重试"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="figure-player-toolbar">
+                <button
+                  type="button"
+                  class="figure-player-play"
+                  data-figure-play
+                  aria-label="Pause figure playback"
+                  data-fig-en-aria-pause="Pause figure playback"
+                  data-fig-zh-aria-pause="暂停图示播放"
+                  data-fig-en-aria-play="Play figure playback"
+                  data-fig-zh-aria-play="播放图示"
+                >
+                  <span data-figure-play-icon>Ⅱ</span
+                  ><span
+                    data-figure-play-label
+                    data-fig-en="Pause"
+                    data-fig-zh="暂停"
+                    >Pause</span
+                  >
+                </button>
+                <input
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  data-figure-seek
+                  aria-label="Figure playback progress"
+                  data-fig-en-aria="Figure playback progress"
+                  data-fig-zh-aria="图示播放进度"
+                />
+                <span class="figure-player-counter">03 / 03</span>
+                <button
+                  type="button"
+                  class="figure-player-expand"
+                  data-figure-expand
+                  data-fig-en="View full size ↗"
+                  data-fig-zh="查看原图 ↗"
+                >
+                  View full size ↗
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <dialog
+          class="figure-player-dialog"
+          data-figure-dialog
+          aria-label="Full size paper figure"
+          data-fig-en-aria="Full size paper figure"
+          data-fig-zh-aria="论文原图"
+        >
+          <div class="figure-player-dialog-bar">
+            <strong data-figure-dialog-title>Research overview</strong>
+            <div>
+              <button
+                type="button"
+                data-figure-zoom-out
+                aria-label="Zoom out"
+                data-fig-en-aria="Zoom out"
+                data-fig-zh-aria="缩小"
+              >
+                −</button
+              ><span data-figure-zoom-value>100%</span
+              ><button
+                type="button"
+                data-figure-zoom-in
+                aria-label="Zoom in"
+                data-fig-en-aria="Zoom in"
+                data-fig-zh-aria="放大"
+              >
+                +</button
+              ><button
+                type="button"
+                data-figure-close
+                data-fig-en="Close ×"
+                data-fig-zh="关闭 ×"
+              >
+                Close ×
+              </button>
+            </div>
+          </div>
+          <div class="figure-player-dialog-scroll" data-figure-scroll>
+            <img
+              data-figure-full-image
+              alt="DexLoop research overview, Figure 1 from the paper"
+              width="5200"
+              height="3224"
+            />
+          </div>
+        </dialog>
+      </div>
+      <div class="page-shell">
+        <aside
+          aria-label="Evaluation chapters"
+          class="chapter-rail"
+          data-i18n-aria="roadmap.aria"
+          id="chapter-rail"
+        >
+          <nav class="chapter-rail-popover" id="chapter-rail-list">
+            <a
+              class="rail-link is-active"
+              data-rail-target="results"
+              href="#results"
+            >
+              <span class="rail-num">01</span>
+              <span class="rail-text" data-i18n="chapter.single"
+                >Single-Robot Single-Task</span
+              >
+            </a>
+            <a class="rail-link" data-rail-target="scaling" href="#scaling">
+              <span class="rail-num">02</span>
+              <span class="rail-text" data-i18n="chapter.scaling"
+                >Multi-Robot Single-Task</span
+              >
+            </a>
+            <a
+              class="rail-link"
+              data-rail-target="generalization"
+              href="#generalization"
+            >
+              <span class="rail-num">03</span>
+              <span class="rail-text" data-i18n="chapter.transfer"
+                >Cross-Robot Transfer</span
+              >
+            </a>
+            <a class="rail-link" data-rail-target="continual" href="#continual">
+              <span class="rail-num">04</span>
+              <span class="rail-text" data-i18n="chapter.continual"
+                >Continual Learning</span
+              >
+            </a>
+            <a class="rail-link" data-rail-target="system" href="#system">
+              <span class="rail-num">05</span>
+              <span class="rail-text" data-i18n="chapter.system"
+                >System Benchmarks</span
+              >
+            </a>
+            <a class="rail-link" data-rail-target="workflow" href="#workflow">
+              <span class="rail-num">06</span>
+              <span class="rail-text" data-i18n="chapter.workflow"
+                >Workflow Ablation</span
+              >
+            </a>
+          </nav>
+          <button
+            aria-controls="chapter-rail-list"
+            aria-expanded="false"
+            class="chapter-rail-trigger"
+            id="chapter-rail-toggle"
+            type="button"
+          >
+            <span class="rail-dot" aria-hidden="true"></span>
+            <span class="rail-current-num" id="rail-current-num">01/06</span>
+            <span
+              class="rail-current-name"
+              id="rail-current-name"
+              data-i18n="chapter.single"
+              >Single-Robot Single-Task</span
+            >
+            <svg class="rail-chevron" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M4.5 9.5 8 6l3.5 3.5" />
+            </svg>
+          </button>
+        </aside>
+        <section class="section" id="results">
+          <div class="section-head">
+            <div>
+              <h2 class="chapter-banner">
+                <span class="chapter-num">01</span>
+                <span class="chapter-label" data-i18n="chapter.single"
+                  >Single-Robot Single-Task</span
+                >
+              </h2>
+              <p class="section-desc" data-i18n="results.desc">
+                Across 16 real-world tasks, mean success is 93.1%. Each task
+                uses a separately post-trained policy on one Dexmal Mirror robot
+                and 20 autonomous evaluation trials: 95.0% on 10 Table30 V2
+                benchmarks and 90.0% on 6 additional long-horizon tasks.
+              </p>
+            </div>
+          </div>
+          <div class="results-layout">
+            <div class="results-feature">
+              <div class="results-visual">
+                <video
+                  aria-label="Task demo video"
+                  controls
+                  data-i18n-aria="results.videoAria"
+                  id="featured-video"
+                  playsinline
+                  data-poster="./assets/media/tasks/video-tray.jpg"
+                  preload="none"
+                >
+                  <source
+                    src="./assets/media/videos/tray.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+                <noscript
+                  ><img
+                    src="./assets/media/tasks/video-tray.jpg"
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    style="display: block; width: 100%; height: auto"
+                /></noscript>
+                <img
+                  id="featured-still"
+                  alt=""
+                  hidden
+                  data-src="./assets/media/tasks/cardboard-box.webp"
+                />
+                <span
+                  class="results-media-state"
+                  id="featured-media-state"
+                  hidden
+                ></span>
+              </div>
+              <div class="results-feature-detail">
+                <h3 data-i18n="task.3" id="featured-title">
+                  Hold the Tray with Both Hands
+                </h3>
+                <div class="results-metrics">
+                  <div>
+                    <strong id="featured-success">20/20</strong
+                    ><span data-i18n="results.success">successes</span>
+                  </div>
+                  <div>
+                    <strong id="featured-hours">3.4 h</strong
+                    ><span data-i18n="results.hours">training time</span>
+                  </div>
+                  <div>
+                    <strong id="featured-score">100/100</strong
+                    ><span data-i18n="results.colScore">score</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="results-chart-panel">
+              <div class="results-chart-head">
+                <div>
+                  <h3 data-i18n="results.chartTitle">Autonomous Success</h3>
+                  <span data-i18n="results.chartUnit">20 trials per task</span>
+                </div>
+                <div class="task-controls">
+                  <label
+                    class="sr-only"
+                    data-i18n="results.filterLabel"
+                    for="task-filter"
+                    >Task group</label
+                  ><select id="task-filter">
+                    <option data-i18n="results.all" value="all">
+                      All 16 · 93.1%
+                    </option>
+                    <option data-i18n="results.table30" value="table30">
+                      Table30 V2 · 10 tasks · 95.0%
+                    </option>
+                    <option data-i18n="results.additional" value="additional">
+                      Other 6 tasks · 90.0%
+                    </option></select
+                  ><button
+                    data-i18n="results.sort"
+                    id="sort-tasks"
+                    type="button"
+                  >
+                    Sort by failures
+                  </button>
+                </div>
+              </div>
+              <div class="results-axis" aria-hidden="true">
+                <span>0</span><span>50</span><span>100%</span>
+              </div>
+              <div class="results-bars" id="results-bars">
+                <button
+                  class="result-bar is-selected"
+                  data-select-task="3"
+                  data-suite="table30"
+                  data-fail="0"
+                  aria-pressed="true"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.3"
+                    >Hold the Tray with Both Hands</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 100%"></span></span
+                  ><span class="result-bar-value">100%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="0"
+                  data-suite="table30"
+                  data-fail="0"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.0"
+                    >Stack Bowls</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 100%"></span></span
+                  ><span class="result-bar-value">100%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="1"
+                  data-suite="table30"
+                  data-fail="0"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.1"
+                    >Place Objects into Desk Drawer</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 100%"></span></span
+                  ><span class="result-bar-value">100%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="2"
+                  data-suite="table30"
+                  data-fail="0"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.2"
+                    >Put the Shoes Back</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 100%"></span></span
+                  ><span class="result-bar-value">100%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="4"
+                  data-suite="table30"
+                  data-fail="0"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.4"
+                    >Tie a Knot</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 100%"></span></span
+                  ><span class="result-bar-value">100%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="5"
+                  data-suite="table30"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.5"
+                    >Fold the Clothes</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="6"
+                  data-suite="table30"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.6"
+                    >Untie the Shoelaces</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="7"
+                  data-suite="table30"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.7"
+                    >Tidy Up the Makeup Table</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="8"
+                  data-suite="table30"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.8"
+                    >Put in Pen Container</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="9"
+                  data-suite="table30"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.9"
+                    >Sweep the Trash</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="10"
+                  data-suite="additional"
+                  data-fail="1"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.10"
+                    >Store Glasses</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 95%"></span></span
+                  ><span class="result-bar-value">95%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="11"
+                  data-suite="additional"
+                  data-fail="1"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.11"
+                    >Pack Cardboard Box</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 95%"></span></span
+                  ><span class="result-bar-value">95%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="12"
+                  data-suite="additional"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.12"
+                    >Make Sandwich</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="13"
+                  data-suite="additional"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.13"
+                    >Pack Backpack and Zip</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="14"
+                  data-suite="additional"
+                  data-fail="2"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.14"
+                    >Organize Toolbox</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 90%"></span></span
+                  ><span class="result-bar-value">90%</span>
+                </button>
+                <button
+                  class="result-bar"
+                  data-select-task="15"
+                  data-suite="additional"
+                  data-fail="4"
+                  aria-pressed="false"
+                  type="button"
+                >
+                  <span class="result-bar-name" data-i18n="bar.15"
+                    >Bag Tabletop Objects</span
+                  ><span class="result-bar-track"
+                    ><span style="width: 80%"></span></span
+                  ><span class="result-bar-value">80%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="scaling">
+          <div class="section-head">
+            <div>
+              <h2 class="chapter-banner">
+                <span class="chapter-num">02</span>
+                <span class="chapter-label" data-i18n="chapter.scaling"
+                  >Multi-Robot Single-Task</span
+                >
+              </h2>
+              <p class="section-desc" data-i18n="scale.desc">
+                On Retrieve and Open a Book, increasing concurrent physical
+                robots from 1 to 16 accelerates learning and lifts autonomous
+                success from 5/10 to 9/10 (mean score 75 to 92) while cloud
+                training continues.
+              </p>
+            </div>
+          </div>
+          <div class="figure-wrap scaling-dashboard" id="scaling-dashboard">
+            <div class="scaling-dashboard-head">
+              <h3 data-i18n="scale.robot">Retrieve and Open a Book</h3>
+              <p data-i18n="scale.dashboardNote">
+                Physical robots · 10 evaluation trials per configuration
+              </p>
+            </div>
+            <div class="scaling-dashboard-body">
+              <figure class="scaling-demo">
+                <video
+                  aria-label="Retrieve and Open a Book task demonstration"
+                  controls
+                  data-i18n-aria="scale.videoAria"
+                  muted
+                  playsinline
+                  data-poster="./assets/media/videos/retrieve-and-open-a-book.webp"
+                  preload="none"
+                >
+                  <source
+                    src="./assets/media/videos/retrieve-and-open-a-book.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+                <noscript
+                  ><img
+                    src="./assets/media/videos/retrieve-and-open-a-book.webp"
+                    alt=""
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    style="display: block; width: 100%; height: auto"
+                /></noscript>
+                <figcaption data-i18n="scale.demoCaption">
+                  Task demonstration · one recorded example
+                </figcaption>
+              </figure>
+              <div class="scaling-data">
+                <div class="scaling-dashboard-grid">
+                  <div class="scaling-fleet-panel" aria-label="Robot array">
+                    <p class="scaling-panel-label" data-i18n="scale.fleet">
+                      Concurrent robots
+                    </p>
+                    <div
+                      class="scaling-fleet"
+                      id="scaling-fleet"
+                      role="img"
+                      aria-label="16 of 16 robots active"
+                    >
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="scaling-fleet-count" aria-live="polite">
+                      <strong id="scaling-count">16</strong><span> / 16</span>
+                    </p>
+                    <p class="scaling-fleet-unit" data-i18n="scale.active">
+                      robots active
+                    </p>
+                  </div>
+                  <div class="scaling-bars-panel">
+                    <p class="scaling-panel-label" data-i18n="scale.outcome">
+                      Autonomous success
+                    </p>
+                    <div class="scale-bars" aria-label="Success by robot count">
+                      <div
+                        class="scale-slot"
+                        data-scale-series="1"
+                        style="--bar: 50%"
+                      >
+                        <span class="scale-val">5/10</span
+                        ><span class="scale-col"></span
+                        ><span class="scale-slot-label">1</span>
+                      </div>
+                      <div
+                        class="scale-slot"
+                        data-scale-series="4"
+                        style="--bar: 70%"
+                      >
+                        <span class="scale-val">7/10</span
+                        ><span class="scale-col"></span
+                        ><span class="scale-slot-label">4</span>
+                      </div>
+                      <div
+                        class="scale-slot"
+                        data-scale-series="8"
+                        style="--bar: 80%"
+                      >
+                        <span class="scale-val">8/10</span
+                        ><span class="scale-col"></span
+                        ><span class="scale-slot-label">8</span>
+                      </div>
+                      <div
+                        class="scale-slot"
+                        data-scale-series="16"
+                        style="--bar: 90%"
+                      >
+                        <span class="scale-val">9/10</span
+                        ><span class="scale-col"></span
+                        ><span class="scale-slot-label">16</span>
+                      </div>
+                    </div>
+                    <p class="scaling-bars-foot" data-i18n="scale.barFoot">
+                      robots per run
+                    </p>
+                  </div>
+                  <div class="scaling-charts-panel">
+                    <div class="scaling-chart" data-scale-chart="success">
+                      <h4 data-i18n="scale.successTitle">
+                        (a) Success rate (%)
+                      </h4>
+                      <div class="scaling-svg-host"></div>
+                    </div>
+                    <div class="scaling-chart" data-scale-chart="score">
+                      <h4 data-i18n="scale.scoreTitle">
+                        (b) Mean score (0–100)
+                      </h4>
+                      <div class="scaling-svg-host"></div>
+                    </div>
+                    <p class="scaling-chart-axis" data-i18n="scale.xAxis">
+                      Training steps · log scale
+                    </p>
+                    <div
+                      class="scaling-chart-legend"
+                      aria-label="Robot count legend"
+                    >
+                      <span class="scale-key scale-key-1">R1</span
+                      ><span class="scale-key scale-key-4">R4</span
+                      ><span class="scale-key scale-key-8">R8</span
+                      ><span class="scale-key scale-key-16">R16</span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="scaling-controls"
+                  aria-label="Scaling animation controls"
+                >
+                  <span data-i18n="scale.view">View</span>
+                  <button
+                    type="button"
+                    data-scale-step="1"
+                    aria-pressed="false"
+                  >
+                    1
+                  </button>
+                  <button
+                    type="button"
+                    data-scale-step="4"
+                    aria-pressed="false"
+                  >
+                    4
+                  </button>
+                  <button
+                    type="button"
+                    data-scale-step="8"
+                    aria-pressed="false"
+                  >
+                    8
+                  </button>
+                  <button
+                    type="button"
+                    data-scale-step="16"
+                    aria-pressed="true"
+                  >
+                    16
+                  </button>
+                  <button
+                    type="button"
+                    id="scaling-replay"
+                    data-i18n="scale.replay"
+                  >
+                    Replay ↺
+                  </button>
+                </div>
+              </div>
+            </div>
+            <noscript>
+              <style>
+                .scaling-charts-panel {
+                  display: none;
+                }
+              </style>
+              <table class="scaling-static-table">
+                <caption>
+                  Learning trends at 6K, 14K, 30K, and 50K training steps (log
+                  scale)
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Robots</th>
+                    <th scope="col">(a) Success rate (%)</th>
+                    <th scope="col">(b) Mean score (0–100)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>0, 20, 40, 50</td>
+                    <td>50, 60, 65, 75</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">4</th>
+                    <td>20, 40, 50, 70</td>
+                    <td>56, 71, 76, 85</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">8</th>
+                    <td>30, 50, 70, 80</td>
+                    <td>66, 73, 84, 87</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">16</th>
+                    <td>30, 70, 80, 90</td>
+                    <td>68, 80, 88, 92</td>
+                  </tr>
+                </tbody>
+              </table>
+            </noscript>
+          </div>
+        </section>
+        <section class="section" id="generalization">
+          <div class="section-head">
+            <div>
+              <h2 class="chapter-banner">
+                <span class="chapter-num">03</span>
+                <span class="chapter-label" data-i18n="chapter.transfer"
+                  >Cross-Robot Transfer</span
+                >
+              </h2>
+              <p class="section-desc" data-i18n="gen.desc">
+                A shared four-task DM0.5 policy trained across four Dexmal
+                Mirror robots reaches 81.25% mean zero-shot success on a
+                held-out robot of the same model. In a separate bagging
+                experiment, a held-out same-model robot succeeds in 8/10 trials.
+              </p>
+            </div>
+          </div>
+          <div class="gen-stack">
+            <article class="gen-panel gen-panel-transfer">
+              <div class="gen-panel-header-row">
+                <div class="gen-panel-title-group">
+                  <span class="gen-pill gen-pill-teal" data-i18n="gen.sameTitle"
+                    >Same-Model Robots</span
+                  >
+                  <div class="gen-legend">
+                    <span
+                      ><i style="background: #8fc3b8"></i
+                      ><span data-i18n="gen.train">Training</span></span
+                    ><span
+                      ><i style="background: #1e7d72"></i
+                      ><span data-i18n="gen.held">Held-out</span></span
+                    >
+                  </div>
+                </div>
+                <div class="gen-kpis-inline">
+                  <div class="gen-kpi">
+                    <span data-i18n="gen.dm05Label">DM0.5 (4 Tasks)</span>
+                    <strong>87.5% <em>→ 81.25%</em></strong>
+                  </div>
+                  <div class="gen-kpi">
+                    <span data-i18n="gen.bagTitle">Bagging Only</span>
+                    <strong>9/10 <em>→ 8/10</em></strong>
+                  </div>
+                </div>
+              </div>
+              <div class="gen-task-grid">
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Put Pens in Container video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-pens.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/pens.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-pens.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="bar.8">Put Pens in Container</h3>
+                      <span class="gen-delta-badge is-zero">0 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 90%">
+                        <b>90%</b><span class="gen-vbar gen-bar-t1"></span
+                        ><small data-i18n="gen.train">Training</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 90%">
+                        <b>90%</b><span class="gen-vbar gen-bar-t2"></span
+                        ><small data-i18n="gen.held">Held-out</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Stack Bowls video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-stack-bowls.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/stack-bowls.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-stack-bowls.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="task.0">Stack Bowls</h3>
+                      <span class="gen-delta-badge">−5 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 80%">
+                        <b>80%</b><span class="gen-vbar gen-bar-t1"></span
+                        ><small data-i18n="gen.train">Training</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 75%">
+                        <b>75%</b><span class="gen-vbar gen-bar-t2"></span
+                        ><small data-i18n="gen.held">Held-out</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Fold Towel video"
+                      class="gen-task-video-full-frame"
+                      data-i18n-aria="gen.towelAria"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/continual-towel.webp"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/fold-towel.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/continual-towel.webp"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="gen.towel">Fold Towel</h3>
+                      <span class="gen-delta-badge">−10 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 80%">
+                        <b>80%</b><span class="gen-vbar gen-bar-t1"></span
+                        ><small data-i18n="gen.train">Training</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 70%">
+                        <b>70%</b><span class="gen-vbar gen-bar-t2"></span
+                        ><small data-i18n="gen.held">Held-out</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Bag Tabletop Objects video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-bag-objects.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/bag-objects.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-bag-objects.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="bar.15">Bag Tabletop Objects</h3>
+                      <span class="gen-delta-badge">−10 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 100%">
+                        <b>100%</b><span class="gen-vbar gen-bar-t1"></span
+                        ><small data-i18n="gen.train">Training</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 90%">
+                        <b>90%</b><span class="gen-vbar gen-bar-t2"></span
+                        ><small data-i18n="gen.held">Held-out</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="gen-cases-block">
+                <span class="gen-sublabel" data-i18n="gen.casesLabel"
+                  >Unseen-Object Qualitative Cases</span
+                >
+                <div class="case-grid">
+                  <figure>
+                    <video
+                      aria-label="Brush qualitative example video"
+                      controls=""
+                      data-i18n-aria="gen.brushAria"
+                      playsinline=""
+                      data-poster="./assets/media/cases/brush.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/cases/brush.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/cases/brush.jpg"
+                        alt=""
+                        width="864"
+                        height="648"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                    <figcaption data-i18n="gen.brush">
+                      Brush grasp recovery
+                    </figcaption>
+                  </figure>
+                  <figure>
+                    <video
+                      aria-label="Hat qualitative example video"
+                      controls=""
+                      data-i18n-aria="gen.hatAria"
+                      playsinline=""
+                      data-poster="./assets/media/cases/hat.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/cases/hat.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/cases/hat.jpg"
+                        alt=""
+                        width="864"
+                        height="648"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                    <figcaption data-i18n="gen.hat">
+                      Hat requires repositioning
+                    </figcaption>
+                  </figure>
+                  <figure>
+                    <video
+                      aria-label="Bottle qualitative example video"
+                      controls=""
+                      data-i18n-aria="gen.bottleAria"
+                      playsinline=""
+                      data-poster="./assets/media/cases/bottle.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/cases/bottle.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/cases/bottle.jpg"
+                        alt=""
+                        width="864"
+                        height="648"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                    <figcaption data-i18n="gen.bottle">
+                      Bottle grasp failure
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="continual">
+          <div class="section-head">
+            <div>
+              <h2 class="chapter-banner">
+                <span class="chapter-num">04</span>
+                <span class="chapter-label" data-i18n="chapter.continual"
+                  >Continual Learning</span
+                >
+              </h2>
+              <p class="section-desc" data-i18n="cont.desc">
+                Starting from a separate four-task offline baseline, DexLoop
+                expands to eight tasks using 30% replay samples from the
+                original tasks and 70% from the new tasks, sampled uniformly
+                within each group. Mean completion reaches 85.0% on the original
+                four and 77.5% on the new four.
+              </p>
+            </div>
+          </div>
+          <div class="gen-stack">
+            <article class="gen-panel gen-panel-continual">
+              <div class="gen-panel-header-row">
+                <div class="gen-panel-title-group">
+                  <span
+                    class="gen-pill gen-pill-purple"
+                    data-i18n="gen.expandTitle"
+                    >4 to 8 Tasks</span
+                  >
+                  <div class="gen-legend">
+                    <span
+                      ><i style="background: #9ac8b8"></i
+                      ><span data-i18n="gen.before">Before</span></span
+                    ><span
+                      ><i style="background: #0f7668"></i
+                      ><span data-i18n="gen.after">After</span></span
+                    >
+                  </div>
+                </div>
+                <div class="gen-kpis-inline">
+                  <div class="gen-kpi">
+                    <span data-i18n="gen.origLabel">Original 4 Tasks</span>
+                    <strong>87.5% <em>→ 85%</em></strong>
+                  </div>
+                  <div class="gen-kpi">
+                    <span data-i18n="gen.addedLabel">4 Added Tasks</span>
+                    <strong>77.5%</strong>
+                  </div>
+                </div>
+              </div>
+              <span class="gen-sublabel" data-i18n="gen.origSub"
+                >Original 4 Tasks (Before vs. After)</span
+              >
+              <div class="gen-task-grid">
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Put Pens in Container continual video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-pens.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/pens.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-pens.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="bar.8">Put Pens in Container</h3>
+                      <span class="gen-delta-badge is-pos">+10 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 90%">
+                        <b>90%</b><span class="gen-vbar gen-bar-p1"></span
+                        ><small data-i18n="gen.before">Before</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 100%">
+                        <b>100%</b><span class="gen-vbar gen-bar-p2"></span
+                        ><small data-i18n="gen.after">After</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Bag Tabletop Objects continual video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-bag-objects.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/bag-objects.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-bag-objects.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="bar.15">Bag Tabletop Objects</h3>
+                      <span class="gen-delta-badge is-zero">0 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 100%">
+                        <b>100%</b><span class="gen-vbar gen-bar-p1"></span
+                        ><small data-i18n="gen.before">Before</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 100%">
+                        <b>100%</b><span class="gen-vbar gen-bar-p2"></span
+                        ><small data-i18n="gen.after">After</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Fold Towel video"
+                      class="gen-task-video-full-frame"
+                      data-i18n-aria="gen.towelAria"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/continual-towel.webp"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/fold-towel.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/continual-towel.webp"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="gen.towel">Fold Towel</h3>
+                      <span class="gen-delta-badge">−10 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 80%">
+                        <b>80%</b><span class="gen-vbar gen-bar-p1"></span
+                        ><small data-i18n="gen.before">Before</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 70%">
+                        <b>70%</b><span class="gen-vbar gen-bar-p2"></span
+                        ><small data-i18n="gen.after">After</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="gen-task-card">
+                  <div class="gen-task-media">
+                    <video
+                      aria-label="Stack Bowls continual video"
+                      controls=""
+                      playsinline=""
+                      data-poster="./assets/media/tasks/video-stack-bowls.jpg"
+                      preload="none"
+                    >
+                      <source
+                        src="./assets/media/videos/stack-bowls.mp4"
+                        type="video/mp4"
+                      />
+                    </video>
+                    <noscript
+                      ><img
+                        src="./assets/media/tasks/video-stack-bowls.jpg"
+                        alt=""
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        style="display: block; width: 100%; height: auto"
+                    /></noscript>
+                  </div>
+                  <div class="gen-task-chart">
+                    <div class="gen-task-card-head">
+                      <h3 data-i18n="task.0">Stack Bowls</h3>
+                      <span class="gen-delta-badge">−10 pp</span>
+                    </div>
+                    <div class="gen-vbars">
+                      <div class="gen-vbar-slot" style="--bar: 80%">
+                        <b>80%</b><span class="gen-vbar gen-bar-p1"></span
+                        ><small data-i18n="gen.before">Before</small>
+                      </div>
+                      <div class="gen-vbar-slot" style="--bar: 70%">
+                        <b>70%</b><span class="gen-vbar gen-bar-p2"></span
+                        ><small data-i18n="gen.after">After</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span
+                class="gen-sublabel gen-sublabel-gap"
+                data-i18n="gen.addedSub"
+                >Added 4 Tasks</span
+              >
+              <div class="gen-added-layout">
+                <div class="gen-added-videos">
+                  <figure class="gen-added-video">
+                    <div class="gen-task-media">
+                      <video
+                        aria-label="Spoon in Drawer video"
+                        data-i18n-aria="gen.spoonAria"
+                        controls=""
+                        muted=""
+                        playsinline=""
+                        data-poster="./assets/media/tasks/video-drawer.jpg"
+                        preload="none"
+                      >
+                        <source
+                          src="./assets/media/videos/drawer.mp4"
+                          type="video/mp4"
+                        />
+                      </video>
+                      <noscript
+                        ><img
+                          src="./assets/media/tasks/video-drawer.jpg"
+                          alt=""
+                          width="640"
+                          height="360"
+                          loading="lazy"
+                          style="display: block; width: 100%; height: auto"
+                      /></noscript>
+                    </div>
+                    <figcaption data-i18n="gen.spoon">
+                      Spoon in Drawer
+                    </figcaption>
+                  </figure>
+                  <figure class="gen-added-video">
+                    <div class="gen-task-media">
+                      <video
+                        aria-label="Tie a Knot video"
+                        data-i18n-aria="gen.knotAria"
+                        controls=""
+                        muted=""
+                        playsinline=""
+                        data-poster="./assets/media/tasks/video-knot.jpg"
+                        preload="none"
+                      >
+                        <source
+                          src="./assets/media/videos/knot.mp4"
+                          type="video/mp4"
+                        />
+                      </video>
+                      <noscript
+                        ><img
+                          src="./assets/media/tasks/video-knot.jpg"
+                          alt=""
+                          width="960"
+                          height="540"
+                          loading="lazy"
+                          style="display: block; width: 100%; height: auto"
+                      /></noscript>
+                    </div>
+                    <figcaption data-i18n="task.4">Tie a Knot</figcaption>
+                  </figure>
+                  <figure class="gen-added-video">
+                    <div class="gen-task-media">
+                      <video
+                        aria-label="Pack Backpack and Zip video"
+                        data-i18n-aria="gen.backpackAria"
+                        controls=""
+                        muted=""
+                        playsinline=""
+                        data-poster="./assets/media/tasks/video-pack-backpack.jpg"
+                        preload="none"
+                      >
+                        <source
+                          src="./assets/media/videos/pack-backpack.mp4"
+                          type="video/mp4"
+                        />
+                      </video>
+                      <noscript
+                        ><img
+                          src="./assets/media/tasks/video-pack-backpack.jpg"
+                          alt=""
+                          width="640"
+                          height="360"
+                          loading="lazy"
+                          style="display: block; width: 100%; height: auto"
+                      /></noscript>
+                    </div>
+                    <figcaption data-i18n="bar.13">
+                      Pack Backpack and Zip
+                    </figcaption>
+                  </figure>
+                  <figure class="gen-added-video">
+                    <div class="gen-task-media">
+                      <video
+                        aria-label="Pack Eggs and Close Carton video"
+                        class="gen-task-video-full-frame"
+                        data-i18n-aria="gen.eggsAria"
+                        controls=""
+                        muted=""
+                        playsinline=""
+                        data-poster="./assets/media/tasks/continual-eggs.webp"
+                        preload="none"
+                      >
+                        <source
+                          src="./assets/media/videos/pack-eggs.mp4"
+                          type="video/mp4"
+                        />
+                      </video>
+                      <noscript
+                        ><img
+                          src="./assets/media/tasks/continual-eggs.webp"
+                          alt=""
+                          width="640"
+                          height="360"
+                          loading="lazy"
+                          style="display: block; width: 100%; height: auto"
+                      /></noscript>
+                    </div>
+                    <figcaption data-i18n="gen.eggs">
+                      Pack Eggs and Close Carton
+                    </figcaption>
+                  </figure>
+                </div>
+                <div
+                  class="gen-added-chart"
+                  role="img"
+                  aria-label="Added task success: Spoon in Drawer 90%, Tie a Knot 90%, Pack Backpack and Zip 70%, Pack Eggs and Close Carton 60%"
+                  data-i18n-aria="gen.addedChartAria"
+                >
+                  <div class="gen-added-plot" aria-hidden="true">
+                    <div class="gen-added-bar" style="--bar: 90%">
+                      <span>90%</span><i></i>
+                    </div>
+                    <div class="gen-added-bar" style="--bar: 90%">
+                      <span>90%</span><i></i>
+                    </div>
+                    <div class="gen-added-bar" style="--bar: 70%">
+                      <span>70%</span><i></i>
+                    </div>
+                    <div class="gen-added-bar" style="--bar: 60%">
+                      <span>60%</span><i></i>
+                    </div>
+                  </div>
+                  <div class="gen-added-chart-labels" aria-hidden="true">
+                    <span data-i18n="gen.spoon">Spoon in Drawer</span>
+                    <span data-i18n="task.4">Tie a Knot</span>
+                    <span data-i18n="bar.13">Pack Backpack and Zip</span>
+                    <span data-i18n="gen.eggs">Pack Eggs and Close Carton</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="system">
+          <div class="section-head">
+            <div>
+              <h2 class="chapter-banner">
+                <span class="chapter-num">05</span>
+                <span class="chapter-label" data-i18n="chapter.system"
+                  >System Benchmarks</span
+                >
+              </h2>
+              <p class="section-desc" data-i18n="sys.desc">
+                On 16× H200 GPUs, separate rollout and learner pools expose the
+                throughput–latency tradeoff. Per-robot gateway isolation keeps
+                training running during gateway restarts; SDK dispatch latency
+                is 13.06–13.69 ms.
+              </p>
+            </div>
+          </div>
+          <div class="system-bento">
+            <div
+              aria-labelledby="ev-trade-title"
+              class="ev-trade"
+              id="cloud-tradeoff"
+            >
+              <div class="ev-trade-head">
+                <div>
+                  <h3 data-i18n="ev.tt" id="ev-trade-title">
+                    GPU Partition Tradeoff (16× H200)
+                  </h3>
+                </div>
+              </div>
+              <div class="ev-trade-grid">
+                <div
+                  aria-label="GPU allocation comparison"
+                  class="ev-plot"
+                  data-i18n-aria="ev.ta"
+                  role="group"
+                >
+                  <div class="ev-legend">
+                    <span data-i18n="ev.tthrough"
+                      >Training Throughput (samples/s)</span
+                    ><span data-i18n="ev.tlat">Client E2E Median (ms)</span>
+                  </div>
+                  <div class="ev-axis">
+                    <span>0</span><span>50</span><span>100</span
+                    ><span>150</span>
+                  </div>
+                  <button
+                    aria-pressed="true"
+                    class="ev-layout"
+                    data-ev-layout="0"
+                    type="button"
+                  >
+                    <span>5R / 11L</span
+                    ><span class="ev-bars"
+                      ><i class="ev-bar ev-train" style="--v: 64.71%"
+                        ><b>97.06</b></i
+                      ><i class="ev-bar ev-lat" style="--v: 11.45%"
+                        ><b>229 ms</b></i
+                      ></span
+                    >
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="ev-layout"
+                    data-ev-layout="1"
+                    type="button"
+                  >
+                    <span>4R / 12L</span
+                    ><span class="ev-bars"
+                      ><i class="ev-bar ev-train" style="--v: 70.65%"
+                        ><b>105.98</b></i
+                      ><i class="ev-bar ev-lat" style="--v: 14.5%"
+                        ><b>290 ms</b></i
+                      ></span
+                    >
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="ev-layout"
+                    data-ev-layout="2"
+                    type="button"
+                  >
+                    <span>2R / 14L</span
+                    ><span class="ev-bars"
+                      ><i class="ev-bar ev-train" style="--v: 81.88%"
+                        ><b>122.82</b></i
+                      ><i class="ev-bar ev-lat" style="--v: 45.25%"
+                        ><b>905 ms</b></i
+                      ></span
+                    >
+                  </button>
+                  <button
+                    aria-pressed="false"
+                    class="ev-layout"
+                    data-ev-layout="3"
+                    type="button"
+                  >
+                    <span>1R / 15L</span
+                    ><span class="ev-bars"
+                      ><i class="ev-bar ev-train" style="--v: 87.97%"
+                        ><b>131.95</b></i
+                      ><i class="ev-bar ev-lat" style="--v: 90.35%"
+                        ><b>1,807 ms</b></i
+                      ></span
+                    >
+                  </button>
+                  <div class="ev-axis">
+                    <span>0</span><span>500</span><span>1,000</span
+                    ><span>1,500</span><span>2,000 ms</span>
+                  </div>
+                </div>
+                <aside aria-live="polite" class="ev-insight">
+                  <strong data-ev-name="">5 rollout / 11 learner GPUs</strong>
+                  <div>
+                    <b data-ev-through="">97.06</b
+                    ><small data-i18n="ev.samples">samples / s</small>
+                  </div>
+                  <div>
+                    <b data-ev-latency="">229</b
+                    ><small data-i18n="ev.ms">ms median client E2E</small>
+                  </div>
+                  <p data-i18n="ev.point">Throughput +36%, Latency 7.9×</p>
+                </aside>
+              </div>
+            </div>
+            <div class="system-probes">
+              <h3 data-i18n="scale.faultTitle">System Resilience and Speed</h3>
+              <div class="system-probe-list">
+                <div class="metric-card">
+                  <strong>200/200</strong>
+                  <p data-i18n="scale.fault">
+                    Training steps under 4-Gateway restarts
+                  </p>
+                </div>
+                <div class="metric-card">
+                  <strong>13.06–13.69 ms</strong>
+                  <p data-i18n="scale.dispatch">SDK dispatch latency</p>
+                </div>
+                <div class="metric-card">
+                  <strong>3.03×</strong>
+                  <p data-i18n="scale.suffix">RTX 4090 action-expert speedup</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="section workflow-section"
+          id="workflow"
+          aria-labelledby="wf-heading"
+        >
+          <div class="wf-topline">
+            <div class="wf-head-copy">
+              <h2 class="chapter-banner" id="wf-heading">
+                <span class="chapter-num">06</span>
+                <span class="chapter-label" data-i18n="chapter.workflow"
+                  >Workflow Ablation</span
+                >
+              </h2>
+              <p class="section-desc wf-desc" data-i18n="wf.desc">
+                Overlapping online human-in-the-loop collection with cloud
+                updates gives Full DexLoop higher success than Offline SFT and
+                Iterative SFT + HG-DAgger in 4 hours, versus 15.5–33.0 hours of
+                total turnaround for the comparison workflows.
+              </p>
+              <div
+                class="wf-legend"
+                aria-label="Workflow colors"
+                data-i18n-aria="wf.legendLabel"
+              >
+                <span
+                  ><i class="wf-swatch wf-bar-offline"></i
+                  ><span data-i18n="wf.offlineShort">Offline SFT</span></span
+                ><span
+                  ><i class="wf-swatch wf-bar-iter"></i
+                  ><span data-i18n="wf.iter"
+                    >Iterative SFT + HG-DAgger</span
+                  ></span
+                ><span
+                  ><i class="wf-swatch wf-bar-full"></i
+                  ><span>Full DexLoop</span></span
+                >
+              </div>
+            </div>
+            <div
+              class="wf-view-toggle"
+              role="group"
+              aria-label="View comparison"
+              data-i18n-aria="wf.viewLabel"
+            >
+              <button
+                type="button"
+                data-wf-view="chart"
+                aria-pressed="true"
+                data-i18n="wf.chart"
+              >
+                Charts</button
+              ><button
+                type="button"
+                data-wf-view="table"
+                aria-pressed="false"
+                data-i18n="wf.table"
+              >
+                Data table
+              </button>
+            </div>
+          </div>
+          <div id="wf-chart-view">
+            <div class="wf-card-grid">
+              <article class="wf-task-card">
+                <div class="wf-photo">
+                  <img
+                    src="./assets/media/tasks/pens.webp"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3 data-i18n="task.8">Put in Pen Container</h3>
+                </div>
+                <div class="wf-card-body">
+                  <div class="wf-bar-group" role="img" data-wf-metric="time">
+                    <div class="wf-metric-title" data-i18n="wf.timeChart">
+                      Total time ↓
+                    </div>
+                    <div class="wf-bars wf-bars-time">
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Offline SFT: 16.5 h"
+                        style="--bar-pct: 47.143%"
+                      >
+                        <span class="wf-value">16.5 h</span
+                        ><span class="wf-bar wf-bar-offline"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Iterative SFT + HG-DAgger: 33 h"
+                        style="--bar-pct: 94.286%"
+                      >
+                        <span class="wf-value">33 h</span
+                        ><span class="wf-bar wf-bar-iter"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Full DexLoop: 4 h"
+                        style="--bar-pct: 11.429%"
+                      >
+                        <span class="wf-value">4 h</span
+                        ><span class="wf-bar wf-bar-full"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wf-bar-group" role="img" data-wf-metric="success">
+                    <div class="wf-metric-title" data-i18n="wf.successChart">
+                      Success rate ↑
+                    </div>
+                    <div class="wf-bars wf-bars-success">
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Offline SFT: 20%"
+                        style="--bar-pct: 20%"
+                      >
+                        <span class="wf-value">20%</span
+                        ><span class="wf-bar wf-bar-offline"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Iterative SFT + HG-DAgger: 55%"
+                        style="--bar-pct: 55%"
+                      >
+                        <span class="wf-value">55%</span
+                        ><span class="wf-bar wf-bar-iter"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Full DexLoop: 80%"
+                        style="--bar-pct: 80%"
+                      >
+                        <span class="wf-value">80%</span
+                        ><span class="wf-bar wf-bar-full"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="wf-task-card">
+                <div class="wf-photo">
+                  <img
+                    src="./assets/media/tasks/tray.webp"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3 data-i18n="task.3">Hold the Tray with Both Hands</h3>
+                </div>
+                <div class="wf-card-body">
+                  <div class="wf-bar-group" role="img" data-wf-metric="time">
+                    <div class="wf-metric-title" data-i18n="wf.timeChart">
+                      Total time ↓
+                    </div>
+                    <div class="wf-bars wf-bars-time">
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Offline SFT: 11 h"
+                        style="--bar-pct: 31.429%"
+                      >
+                        <span class="wf-value">11 h</span
+                        ><span class="wf-bar wf-bar-offline"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Iterative SFT + HG-DAgger: 22.5 h"
+                        style="--bar-pct: 64.286%"
+                      >
+                        <span class="wf-value">22.5 h</span
+                        ><span class="wf-bar wf-bar-iter"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Full DexLoop: 4 h"
+                        style="--bar-pct: 11.429%"
+                      >
+                        <span class="wf-value">4 h</span
+                        ><span class="wf-bar wf-bar-full"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wf-bar-group" role="img" data-wf-metric="success">
+                    <div class="wf-metric-title" data-i18n="wf.successChart">
+                      Success rate ↑
+                    </div>
+                    <div class="wf-bars wf-bars-success">
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Offline SFT: 65%"
+                        style="--bar-pct: 65%"
+                      >
+                        <span class="wf-value">65%</span
+                        ><span class="wf-bar wf-bar-offline"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Iterative SFT + HG-DAgger: 80%"
+                        style="--bar-pct: 80%"
+                      >
+                        <span class="wf-value">80%</span
+                        ><span class="wf-bar wf-bar-iter"></span>
+                      </div>
+                      <div
+                        class="wf-bar-slot"
+                        aria-label="Full DexLoop: 100%"
+                        style="--bar-pct: 100%"
+                      >
+                        <span class="wf-value">100%</span
+                        ><span class="wf-bar wf-bar-full"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div id="wf-table-view" hidden>
+            <div class="wf-table-scroll">
+              <table class="wf-data-table">
+                <caption class="wf-sr-only" data-i18n="wf.tableCaption">
+                  Collection, total turnaround, and final autonomous trials for
+                  each workflow and task
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="wf.task">Task</th>
+                    <th scope="col" data-i18n="wf.workflow">Workflow</th>
+                    <th scope="col" data-i18n="wf.collection">
+                      Collection · h
+                    </th>
+                    <th scope="col" data-i18n="wf.turnaround">
+                      Total time · h
+                    </th>
+                    <th scope="col" data-i18n="wf.trials">
+                      Autonomous success
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="rowgroup" rowspan="3" data-i18n="task.8">
+                      Put in Pen Container
+                    </th>
+                    <th scope="row" data-i18n="wf.offlineShort">Offline SFT</th>
+                    <td>4</td>
+                    <td>16.5</td>
+                    <td>20% <small>(4/20)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="wf.iter">
+                      Iterative SFT + HG-DAgger
+                    </th>
+                    <td>8</td>
+                    <td>33</td>
+                    <td>55% <small>(11/20)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Full DexLoop</th>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>80% <small>(16/20)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="rowgroup" rowspan="3" data-i18n="task.3">
+                      Hold the Tray with Both Hands
+                    </th>
+                    <th scope="row" data-i18n="wf.offlineShort">Offline SFT</th>
+                    <td>4</td>
+                    <td>11</td>
+                    <td>65% <small>(13/20)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="wf.iter">
+                      Iterative SFT + HG-DAgger
+                    </th>
+                    <td>8</td>
+                    <td>22.5</td>
+                    <td>80% <small>(16/20)</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Full DexLoop</th>
+                    <td>4</td>
+                    <td>4</td>
+                    <td>100% <small>(20/20)</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="explore-section page-shell" id="explore">
+        <div class="explore-launcher" id="explore-preview">
+          <div class="explore-launcher-copy">
+            <h2 data-i18n="explore.title">Interactive 3D Workbench</h2>
+            <p data-i18n="explore.desc">
+              Pick a task cube on the Dexmal Mirror table to watch the dual-arm
+              robot place it and play its real-world rollout.
+            </p>
+          </div>
+          <button
+            class="explore-3d-btn"
+            data-i18n="explore.launch"
+            id="launch-explorer"
+            type="button"
+          >
+            Open 3D Workbench
+          </button>
+        </div>
+        <div class="explore-live" hidden="" id="explore-live">
+          <div class="explore-toolbar">
+            <span data-i18n="explore.scene">3D Workbench</span
+            ><button
+              data-i18n="explore.close"
+              id="close-explorer"
+              type="button"
+            >
+              Close
+            </button>
+          </div>
+          <div id="explore-frame"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>DexLoop Team · Dexmal · 2026</span>
+      <a data-i18n="footer.top" href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

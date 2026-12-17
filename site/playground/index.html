@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DexLoop</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=5" />
+    <link rel="stylesheet" href="./assets/style.css?v=dos2" />
+    <script>
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.documentElement.classList.add("is-embedded");
+      }
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.min.js"
+        }
+      }
+    </script>
+    <script type="module" src="./assets/bootstrap.js?v=review10"></script>
+    <link rel="stylesheet" href="./assets/review.css?v=2" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../#explore">
+          <span class="brand-mark" aria-hidden="true">
+            <img
+              src="./assets/favicon.svg?v=5"
+              alt=""
+              width="28"
+              height="28"
+              style="display: block; width: 28px; height: 28px"
+            />
+          </span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-title">DexLoop</span>
+          <span class="brand-sub" data-i18n="top.sub"
+            >Dexmal Mirror Task Explorer</span
+          >
+        </a>
+
+        <div class="topbar-controls">
+          <button
+            type="button"
+            class="btn-primary"
+            id="btn-random-pick"
+            data-i18n="btn.random"
+          >
+            Surprise me
+          </button>
+          <a class="back-link" href="../#explore" data-i18n="top.back"
+            >Back to Site</a
+          >
+          <button type="button" id="reset-scene" data-i18n="btn.reset">
+            Reset
+          </button>
+          <label class="direct-toggle"
+            ><input type="checkbox" id="direct-mode" /><span
+              data-i18n="btn.direct"
+              >Video only</span
+            ></label
+          >
+          <div class="lang-switch" role="group" aria-label="Language" hidden>
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false">
+              中文
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="viewport-wrap">
+      <!-- Full-bleed Bright Studio 3D WebGL Canvas -->
+      <div class="canvas-stage" id="canvas-stage">
+        <div class="loading-overlay" id="loading-overlay">
+          <div class="loading-spinner"></div>
+          <span data-i18n="loading">Loading Dexmal Mirror 3D robot model…</span>
+        </div>
+
+        <!-- Top-Left Minimal Status & Hint -->
+        <aside class="stage-hud-left">
+          <div class="hud-pill" role="status">
+            <span class="hud-dot" id="hud-dot"></span>
+            <span id="hud-phase" data-i18n="phase.ready"
+              >Click any task cube on the table for Dexmal Mirror to pick &amp;
+              place</span
+            >
+          </div>
+          <div class="hud-sub" data-i18n="hud.hint">
+            Click a cube to pick · Drag to orbit · Scroll to zoom
+          </div>
+        </aside>
+
+        <!-- Floating Video Theater Card (appears when a cube is placed on Playback Dock) -->
+        <aside
+          class="video-theater"
+          id="video-theater"
+          hidden
+          aria-live="polite"
+        >
+          <div class="theater-head">
+            <div>
+              <span class="theater-badge">RECORDED DEMONSTRATION</span>
+              <h2 id="theater-title">—</h2>
+            </div>
+            <div class="theater-actions">
+              <span class="theater-rate" id="theater-rate" hidden></span>
+              <button
+                type="button"
+                class="theater-close"
+                id="theater-close"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+          <div class="theater-video-wrap">
+            <video
+              id="theater-video"
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+            ></video>
+            <p id="video-error" role="status" hidden></p>
+          </div>
+        </aside>
+
+        <!-- Bottom Quick Task Bar (mirrors the cubes on the table for effortless selection) -->
+        <div class="task-dock" id="task-dock" aria-label="Task cubes"></div>
+      </div>
+    </main>
+  </body>
+</html>

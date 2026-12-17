@@ -1,0 +1,23 @@
+{
+  "name": "dexloop-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DexLoop project website for GitHub Pages",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 scripts/serve.py --port 8793",
+    "check": "node --check site/assets/site.js && node --check site/assets/explore.js && node --check site/playground/assets/app.js && node --check site/playground/assets/bootstrap.js && node scripts/check-site.mjs",
+    "test": "node scripts/interactive-check.mjs",
+    "format": "prettier --write site scripts/*.mjs package.json .github/workflows/pages.yml README.md",
+    "format:check": "prettier --check site scripts/*.mjs package.json .github/workflows/pages.yml README.md",
+    "test:legacy": "node scripts/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1"
+  }
+}

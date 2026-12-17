@@ -1,0 +1,5 @@
+"report_date","pdf_sha256","table","inference_gpus","training_gpus","remote_gateways","total_h200_gpus","microbatch_size","global_batch","training_step_seconds","training_throughput_samples_per_second","inference_compute_seconds","median_client_end_to_end_seconds"
+"2026-12-17","1783f2be219b8a65934b7df4d4c83a7eaa063b79e6a135de5b6fa94db1b3c02c","7","5","11","16","16","32","352","3.562","97.06","0.113","0.229"
+"2026-12-17","1783f2be219b8a65934b7df4d4c83a7eaa063b79e6a135de5b6fa94db1b3c02c","7","4","12","16","16","32","384","3.563","105.98","0.113","0.29"
+"2026-12-17","1783f2be219b8a65934b7df4d4c83a7eaa063b79e6a135de5b6fa94db1b3c02c","7","2","14","16","16","32","448","3.583","122.82","0.113","0.905"
+"2026-12-17","1783f2be219b8a65934b7df4d4c83a7eaa063b79e6a135de5b6fa94db1b3c02c","7","1","15","16","16","32","480","3.578","131.95","0.113","1.807"

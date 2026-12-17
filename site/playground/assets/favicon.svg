@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DexLoop">
+  <defs>
+    <linearGradient id="dl-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2eead0" />
+      <stop offset="52%" stop-color="#0ec7b2" />
+      <stop offset="100%" stop-color="#009a8e" />
+    </linearGradient>
+    <radialGradient id="dl-glow" cx="18" cy="12" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="dl-back" x1="12" y1="44" x2="52" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4fff7" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.86" />
+    </linearGradient>
+    <mask id="dl-weave" maskUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#ffffff" />
+      <path
+        d="M36.8 24.8 C34.3 27.4 32.8 30 32 32 C31.2 34 29.7 36.6 27.2 39.2"
+        fill="none"
+        stroke="#000000"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#dl-bg)" />
+  <rect width="64" height="64" rx="16" fill="url(#dl-glow)" />
+  <rect
+    x="0.75"
+    y="0.75"
+    width="62.5"
+    height="62.5"
+    rx="15.25"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.32"
+    stroke-width="1.5"
+  />
+  <path
+    d="M21 43 C13 43 11 37 11 32 C11 26 15 21 21 21 C27 21 31 27 32 32 C33 37 37 43 43 43 C49 43 53 38 53 32 C53 26 49 21 43 21"
+    fill="none"
+    stroke="url(#dl-back)"
+    stroke-width="6.4"
+    stroke-linecap="round"
+    mask="url(#dl-weave)"
+  />
+  <path
+    d="M43 21 C37 21 33 27 32 32 C31 37 27 43 21 43 C15 43 11 38 11 32 C11 26 15 21 21 21"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="6.4"
+    stroke-linecap="round"
+  />
+</svg>
